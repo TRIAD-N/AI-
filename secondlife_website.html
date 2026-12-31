@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecondLife — Give Objects a Second Purpose</title>
+<style>
+:root{--ink:#19352d;--green:#2f6b50;--lime:#d9edb5;--cream:#f7f6ef;--muted:#6d7c72;--line:#dce5d9;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 7vw;border-bottom:1px solid var(--line);background:#fbfbf6}
+.brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;letter-spacing:-.7px}.logo{width:35px;height:35px;border-radius:12px;background:var(--green);color:white;display:grid;place-items:center;font-size:20px}
+nav{display:flex;gap:28px;align-items:center}nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600}nav a:hover{color:var(--green)}
+.hero{max-width:1160px;margin:0 auto;padding:64px 28px 35px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;background:#eaf1e3;padding:9px 13px;border-radius:30px}
+h1{font-size:clamp(42px,5.5vw,68px);line-height:1.02;letter-spacing:-3px;margin:20px 0 18px;max-width:650px}h1 span{color:var(--green)}.hero p{color:var(--muted);font-size:17px;line-height:1.7;max-width:550px;margin:0}
+.hero-art{min-height:310px;border-radius:28px;background:linear-gradient(145deg,#dce9cb,#b8d0b1);position:relative;overflow:hidden;display:grid;place-items:center}
+.art-circle{width:220px;height:220px;border-radius:50%;background:#f5f0df;display:grid;place-items:center;font-size:112px;box-shadow:0 18px 45px #33583b24;transform:rotate(-8deg)}
+.float{position:absolute;background:#fffdf5;border:1px solid #ffffffb5;border-radius:16px;padding:12px 15px;box-shadow:0 10px 30px #29452b18;font-size:13px;font-weight:700}.float.one{top:28px;left:22px}.float.two{right:20px;bottom:30px}.float.three{right:24px;top:35px}
+main{max-width:1160px;margin:0 auto;padding:20px 28px 80px}.workspace{display:grid;grid-template-columns:1fr .9fr;gap:22px;align-items:start}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 12px 35px #203e2c08}
+.panel h2{font-size:22px;margin:0 0 8px;letter-spacing:-.6px}.sub{font-size:14px;color:var(--muted);line-height:1.55;margin:0 0 20px}
+.drop{border:2px dashed #b9cbb8;border-radius:17px;background:#f8faf5;min-height:205px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}.drop:hover,.drop.drag{border-color:var(--green);background:#f1f7eb}.drop input{display:none}.upload-icon{font-size:35px;margin-bottom:8px}.drop strong{display:block;font-size:15px}.drop small{display:block;color:var(--muted);margin-top:6px}.preview{max-width:100%;max-height:230px;object-fit:contain;border-radius:12px;display:none}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}.field label{display:block;font-size:12px;font-weight:800;color:#52675a;margin-bottom:7px}.field select,.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;color:var(--ink);font:inherit;font-size:14px;outline:none}.field select:focus,.field input:focus,.field textarea:focus{border-color:var(--green)}.field.full{grid-column:1/-1}
+.primary{width:100%;border:0;border-radius:12px;padding:15px 18px;background:var(--green);color:white;font-size:15px;font-weight:800;cursor:pointer;margin-top:18px;transition:.2s}.primary:hover{background:#24563f;transform:translateY(-1px)}.primary:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.result-panel{min-height:460px}.empty{min-height:350px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:25px;color:var(--muted)}.empty .big{font-size:58px;margin-bottom:12px}.empty strong{color:var(--ink);font-size:17px}.empty p{max-width:300px;font-size:14px;line-height:1.6}
+.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.tag{font-size:11px;font-weight:800;letter-spacing:.7px;color:var(--green);background:#edf5e6;padding:7px 10px;border-radius:20px}.idea{border:1px solid var(--line);border-radius:15px;padding:16px;margin:12px 0;background:#fff}.idea-top{display:flex;gap:12px;align-items:flex-start}.idea-icon{width:39px;height:39px;border-radius:12px;background:#edf4e7;display:grid;place-items:center;font-size:21px;flex:none}.idea h3{font-size:15px;margin:1px 0 5px}.idea p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0 51px}.pill{font-size:11px;color:#506557;background:#f2f5ef;padding:5px 8px;border-radius:20px}.note{font-size:12px;line-height:1.5;color:var(--muted);background:#f8f8f1;border-radius:12px;padding:12px;margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:25px}.step{padding:18px;border-radius:16px;background:#edf1e7}.step b{font-size:13px}.step p{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0 0}.num{font-size:11px;color:var(--green);font-weight:900;letter-spacing:1px}
+footer{border-top:1px solid var(--line);padding:25px 7vw;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+.concept{margin:15px 0 18px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#edf4e7,#f8f4e9)}
+.concept-top{padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.concept-top b{font-size:13px}.concept-top span{font-size:10px;color:var(--green);font-weight:800;letter-spacing:.7px}
+.concept-art{height:190px;display:grid;place-items:center;position:relative;overflow:hidden}
+.concept-art svg{width:100%;height:100%;max-width:420px}
+.concept-caption{padding:0 14px 13px;color:var(--muted);font-size:11px;line-height:1.45}
+.idea{cursor:pointer;transition:.18s}.idea:hover{border-color:#9bb99a;transform:translateY(-1px)}.idea.selected{border:2px solid var(--green);background:#f8fbf5}
+.idea-action{font-size:11px;color:var(--green);font-weight:800;margin:9px 0 0 51px}
+
+@media(max-width:760px){header{padding:0 20px}nav{gap:14px}nav a:not(:last-child){display:none}.hero{grid-template-columns:1fr;padding:42px 20px 25px;gap:25px}.hero-art{min-height:230px}.art-circle{width:160px;height:160px;font-size:80px}main{padding:10px 20px 55px}.workspace{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.steps{grid-template-columns:1fr}h1{letter-spacing:-2px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">↻</div>SecondLife</div>
+  <nav><a href="#how">How it works</a><a href="#studio">Reuse studio</a><a href="#studio">Get ideas ↗</a></nav>
+</header>
+<section class="hero">
+ <div>
+  <div class="eyebrow">♻ Small changes. Less waste.</div>
+  <h1>Don't throw it away.<br><span>Reimagine it.</span></h1>
+  <p>That old jar, cardboard box, or worn-out T-shirt might have another purpose. Upload a photo and explore useful, creative ways to give everyday objects a second life.</p>
+ </div>
+ <div class="hero-art" aria-label="Illustration of an object being reused">
+  <div class="art-circle">🫙</div>
+  <div class="float one">✦ Find a new purpose</div><div class="float two">🌱 Waste less, create more</div><div class="float three">↗ Reuse ideas</div>
+ </div>
+</section>
+<main id="studio">
+ <div class="workspace">
+  <section class="panel">
+   <h2>Reuse studio</h2>
+   <p class="sub">Show us what you no longer need. Add a few details to get more relevant ideas.</p>
+   <label class="drop" id="drop">
+    <input id="photo" type="file" accept="image/*">
+    <div id="uploadText"><div class="upload-icon">📷</div><strong>Drop an image here or browse files</strong><small>JPG, PNG or WEBP · Choose a clear photo of one object</small></div>
+    <img class="preview" id="preview" alt="Preview of your uploaded object">
+   </label>
+   <div class="fields">
+    <div class="field"><label for="category">OBJECT TYPE</label><select id="category"><option value="jar">Glass jar or bottle</option><option value="cardboard">Cardboard box</option><option value="plastic">Plastic container</option><option value="fabric">Old clothes or fabric</option><option value="tin">Tin can</option><option value="paper">Paper or newspaper</option><option value="wood">Wooden item</option><option value="other">Other household object</option></select></div>
+    <div class="field"><label for="condition">CONDITION</label><select id="condition"><option value="good">Good / usable</option><option value="worn">Worn but intact</option><option value="damaged">Damaged / incomplete</option></select></div>
+    <div class="field full"><label for="details">ANYTHING WE SHOULD KNOW? (OPTIONAL)</label><input id="details" placeholder="e.g. medium-sized jar, missing lid, clean and dry"></div>
+   </div>
+   <button class="primary" id="generate">✨ Find a second life for this object</button>
+  </section>
+  <section class="panel result-panel" aria-live="polite">
+   <div class="result-head"><div><h2>Your reuse ideas</h2><p class="sub" style="margin:5px 0 0">Practical inspiration starts here.</p></div><span class="tag">IDEA BOARD</span></div>
+   <div id="results" class="empty"><div class="big">🌿</div><strong>Your next idea is waiting</strong><p>Upload an object, choose its type and condition, then select “Find a second life”.</p></div>
+  </section>
+ </div>
+ <section id="how" class="steps">
+  <div class="step"><div class="num">01 / UPLOAD</div><b>Show us the object</b><p>Choose a clear photo of something you might otherwise throw away.</p></div>
+  <div class="step"><div class="num">02 / DESCRIBE</div><b>Add a little context</b><p>Tell us its material and condition so suggestions are more useful.</p></div>
+  <div class="step"><div class="num">03 / REIMAGINE</div><b>Try a new purpose</b><p>Explore five ideas, preview a concept sketch, and make something useful.</p></div>
+ </section>
+</main>
+<footer><span>© 2026 SecondLife · Give objects a second purpose.</span><span>Reuse thoughtfully. Repair when possible. Recycle responsibly.</span></footer>
+<script>
+const photo=document.getElementById('photo'), preview=document.getElementById('preview'), uploadText=document.getElementById('uploadText'), drop=document.getElementById('drop'), button=document.getElementById('generate'), results=document.getElementById('results');
+photo.addEventListener('change',()=>showFile(photo.files[0]));
+function showFile(file){if(!file)return;if(!file.type.startsWith('image/')){alert('Please choose an image file.');return}const url=URL.createObjectURL(file);preview.src=url;preview.style.display='block';uploadText.style.display='none'}
+['dragenter','dragover'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.add('drag')}));
+['dragleave','drop'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.classList.remove('drag')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){photo.files=e.dataTransfer.files;showFile(f)}});
+const ideas={
+jar:[
+['🪴','Mini planter','Add small stones and suitable potting mix to make a planter for a succulent or herb.','Beginner','10–20 min'],
+['🖊️','Desk organiser','Store pens, paintbrushes, or stationery. Add a washable label.','Very easy','5 min'],
+['🕯️','LED tealight holder','Decorate the outside and place a battery-powered LED tealight inside. Avoid open flames.','Beginner','15 min'],
+['🧂','Kitchen storage jar','If food-safe and thoroughly cleaned, store dry ingredients with a secure lid.','Very easy','5 min'],
+['🧵','Mini sewing kit','Keep buttons, thread, needles with a secure cover, and other sewing supplies together.','Very easy','5 min']],
+cardboard:[
+['📦','Drawer organiser','Cut the box into smaller compartments to sort stationery, cables, or accessories.','Very easy','15 min'],
+['🎭','Toy or craft base','Turn clean cardboard into a model, puppet theatre, or craft project.','Beginner','20–30 min'],
+['🗂️','Magazine file','Reinforce a sturdy box and cut a slanted opening to organise notebooks and papers.','Beginner','15 min'],
+['🐾','Pet play tunnel','Make a simple play tunnel for a pet only if the cardboard is clean, sturdy, and supervised.','Beginner','15 min'],
+['🎁','Gift box','Cover the box with reusable paper or fabric and use it to package a gift.','Very easy','10 min']],
+plastic:[
+['🧺','Small storage caddy','Clean and dry the container, then group craft supplies or small household items.','Very easy','5 min'],
+['🌱','Seed-starting pot','If suitable and clean, reuse it as a temporary plant pot. Ensure appropriate drainage.','Beginner','10 min'],
+['🧰','DIY supply holder','Sort clips, buttons, or other small items into separate containers.','Very easy','5 min'],
+['🖌️','Paintbrush rinse cup','Use a stable, clean container for rinsing craft brushes; keep it away from food and drinking items.','Very easy','2 min'],
+['🧩','Small parts sorter','Separate beads, LEGO pieces, or craft materials in a clean container with a secure lid.','Very easy','5 min']],
+fabric:[
+['🛍️','Reusable produce bag','If the fabric is sturdy, sew or knot it into a lightweight bag for dry shopping items.','Intermediate','30–45 min'],
+['🧽','Cleaning cloths','Cut clean, suitable fabric into reusable cloths; hem edges if they fray.','Very easy','10 min'],
+['🧸','Patchwork cushion cover','Combine intact fabric pieces to create a colourful cover or patch for another item.','Intermediate','45 min'],
+['📚','Book cover','Use a suitable fabric piece to make a removable cover for a notebook or textbook.','Beginner','20 min'],
+['🎀','Gift wrap pouch','Make a small reusable drawstring pouch for gifting or storing accessories.','Intermediate','30 min']],
+tin:[
+['✏️','Pencil holder','Clean thoroughly and cover any sharp rim safely before using it to store stationery.','Beginner','15 min'],
+['🌿','Decorative plant-pot cover','Use it as an outer cover for a correctly sized plant pot; keep drainage in the inner pot.','Beginner','10 min'],
+['🧵','Craft supply holder','Store ribbons, thread, clips, or other small craft materials.','Very easy','5 min'],
+['🪴','Mini herb display','Use as a decorative outer sleeve for a small nursery pot, not as a food-growing container unless suitable.','Beginner','10 min'],
+['🎨','Desk decor','Paint the outside with suitable craft paint after cleaning and safely covering all sharp edges.','Beginner','20 min']],
+paper:[
+['🎁','Gift wrap accents','Turn clean paper into gift tags, paper bows, or decorative wrapping layers.','Very easy','10 min'],
+['📓','Mini notepad','Cut unused sheets to a similar size and bind them with clips or a simple cover.','Beginner','15 min'],
+['🧺','Paper storage basket','Fold or weave suitable paper strips into a small organiser.','Intermediate','30 min'],
+['🌸','Paper flowers','Fold and shape colourful paper into flowers for a desk or room decoration.','Beginner','15 min'],
+['📦','Protective packaging','Crumple clean paper to cushion non-fragile items inside a parcel.','Very easy','2 min']],
+wood:[
+['🪴','Plant display base','If stable and in good condition, sand rough areas and use it as a small display base.','Intermediate','30 min'],
+['📱','DIY phone stand','Repurpose a suitable small offcut as a simple phone stand after smoothing edges.','Intermediate','20 min'],
+['🎨','Decorative wall piece','Clean and decorate the piece with a simple painted pattern. Mount only with suitable fittings.','Beginner','25 min'],
+['🔑','Key tray','Use a shallow, stable wooden piece as a small tray after sanding and finishing appropriately.','Intermediate','30 min'],
+['🧩','Learning blocks','Turn safe, smooth, untreated offcuts into simple craft or learning shapes with adult supervision.','Intermediate','30 min']],
+other:[
+['🧰','Small-item organiser','Use the object to group loose household or craft supplies if it is clean and structurally sound.','Very easy','5–10 min'],
+['🎨','Creative decor','Clean it and transform it into a decorative piece with paint, fabric, or paper suitable for its material.','Beginner','20 min'],
+['🔧','Repair before replacing','Check whether a simple repair or replacement part could make the item useful again.','Varies','15–30 min'],
+['🎁','Gift or storage accessory','Adapt the object into a reusable gift container or organiser if its shape and material allow.','Beginner','15 min'],
+['🌱','Plant or garden helper','If the material is suitable, consider a small garden use such as a plant label or pot accessory.','Beginner','10 min']]
+};
+function makeConcept(idea,category){
+ const palette={jar:['#d8e9d6','#6a9a72'],cardboard:['#ead8b9','#a77c4c'],plastic:['#d7e9ec','#6c9ba5'],fabric:['#ead9e6','#a8799b'],tin:['#e3e7e3','#89958d'],paper:['#f1e2bf','#b58b4e'],wood:['#e9d8bd','#9b744c'],other:['#dce8d3','#6f9471']}[category]||['#dce8d3','#6f9471'];
+ const [bg,accent]=palette;
+ const safeTitle=idea[1].replace(/[<>&"]/g,'');
+ const art=`<svg viewBox="0 0 420 190" role="img" aria-label="Illustrative concept for ${safeTitle}">
+ <circle cx="210" cy="95" r="76" fill="${bg}" opacity=".85"/>
+ <path d="M0 158 Q100 135 210 158 T420 150 V190 H0Z" fill="${accent}" opacity=".12"/>
+ <g transform="translate(210 95)" stroke="${accent}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M-48 38 Q-55 15 -42 -9 L-35 -40 Q0 -52 35 -40 L42 -9 Q55 15 48 38 Q0 52 -48 38Z" fill="#fffdf4"/>
+ <path d="M-35 -40 Q0 -50 35 -40 L31 -27 Q0 -35 -31 -27Z" fill="${accent}" opacity=".8"/>
+ <path d="M-27 7 Q0 -5 27 7" fill="none" opacity=".5"/>
+ <path d="M-18 28 Q-5 8 7 28 Q18 8 27 28" fill="none"/>
+ <path d="M0 -7 V-28 M0 -17 Q-19 -31 -23 -17 Q-10 -6 0 -17 M0 -21 Q16 -40 25 -26 Q19 -11 0 -21" fill="#8bb27c" stroke="#648d61"/>
+ </g>
+ <g fill="${accent}" opacity=".85"><circle cx="95" cy="58" r="4"/><circle cx="322" cy="47" r="5"/><circle cx="330" cy="128" r="3"/></g>
+ <path d="M102 125 q-10 -18 -20 -8 q6 16 20 8 M315 80 q12 -18 22 -8 q-7 16 -22 8" fill="#8bb27c"/>
+ <text x="210" y="180" text-anchor="middle" font-size="10" font-family="Arial" fill="#52675a">SECOND LIFE • CONCEPT SKETCH</text>
+ </svg>`;
+ return art;
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+button.addEventListener('click',()=>{
+ if(!photo.files.length){alert('Please upload a photo of your object first.');return}
+ const cat=document.getElementById('category').value, condition=document.getElementById('condition').value, details=document.getElementById('details').value.trim();
+ let list=ideas[cat].slice();
+ if(condition==='damaged') list=[['🛠️','Check whether it can be repaired','Before reusing it, check for cracks, sharp edges, loose parts, or contamination. Only use it for a purpose that is safe for its condition.','Safety first','Inspect carefully'],...list.slice(0,2)];
+ if(condition==='worn') list[0]=['♻️', 'Give it a low-wear purpose', 'Choose a use that does not need the object to look perfect, such as storage, craft material, or an organiser.','Beginner','10–20 min'];
+ results.className='';
+ results.innerHTML=`<div class="concept" id="concept"><div class="concept-top"><b>✨ AI-style concept preview</b><span>SELECT AN IDEA BELOW</span></div><div class="concept-art" id="conceptArt">${makeConcept(list[0],cat)}</div><div class="concept-caption" id="conceptCaption">A simple visual mock-up of the selected reuse idea. Choose any idea below to preview a different concept.</div></div>`+
+ list.map((x,i)=>`<article class="idea ${i===0?'selected':''}" data-index="${i}"><div class="idea-top"><div class="idea-icon">${x[0]}</div><div><h3>${i+1}. ${x[1]}</h3><p>${x[2]}</p></div></div><div class="meta"><span class="pill">Skill: ${x[3]}</span><span class="pill">Time: ${x[4]}</span></div><div class="idea-action">↗ Visualise this idea</div></article>`).join('')+
+ `<div class="note"><b>About this preview:</b> This demo creates a simple illustrative concept graphic in your browser; it is not a photorealistic AI-generated image and does not analyse the uploaded photo. ${details?`Your note: “${escapeHTML(details)}”. `:''}Check that materials are clean and safe. Avoid food, heat, electrical, or load-bearing uses unless the item is specifically suitable.</div>`;
+ results.querySelectorAll('.idea').forEach(card=>card.addEventListener('click',()=>{
+   results.querySelectorAll('.idea').forEach(c=>c.classList.remove('selected'));
+   card.classList.add('selected');
+   const idea=list[Number(card.dataset.index)];
+   document.getElementById('conceptArt').innerHTML=makeConcept(idea,cat);
+   document.getElementById('conceptCaption').textContent=`Concept: ${idea[1]} — a basic visual direction for your selected reuse idea.`;
+ }));
+ results.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+</script>
+</body>
+</html>
